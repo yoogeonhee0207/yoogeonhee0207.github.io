@@ -29,7 +29,7 @@ from PIL import Image
 
 BG = (22, 24, 29)        # 그림 바탕 (밝은 효과 그림이 보이도록 어둡게)
 MAX_W = 1100             # 한 줄 최대 폭 (키운 뒤 픽셀)
-FRAME = re.compile(r"_(idle|walk|fly|move|atk|breath|open)(_.*)?$|_\d+$")
+FRAME = re.compile(r"_(idle|walk|fly|move|atk|breath|open|hurt|dead|fall|cast|dagger|dash|ember|potion)(_.*)?$|_\d+$")
 
 
 def load(folder):
@@ -57,7 +57,15 @@ def render(path, sections, imgs, scale):
     lines = []
     for sec in sections:
         line, w = [], 0
+        # 한 묶음이 폭을 크게 넘으면(주인공·보스처럼 동작 그림이 많을 때, 폭의 1.5배 넘게) 같은 수로 고르게 나눠 여러 줄로.
+        # 조금 넘는 묶음(아이콘 한 줄 등)은 예전처럼 한 줄에 둔다.
+        parts = []
         for grp in sec:
+            gw = sum(imgs[n].width * scale for n in grp) + gap * max(0, len(grp) - 1)
+            k = -(-gw // MAX_W) if gw > MAX_W * 1.5 else 1
+            size = -(-len(grp) // k) if grp else 0
+            parts += [grp[x:x + size] for x in range(0, len(grp), size)] if grp else [grp]
+        for grp in parts:
             if not grp:
                 continue
             gw = sum(imgs[n].width * scale for n in grp) + gap * (len(grp) - 1)
