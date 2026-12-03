@@ -39,7 +39,7 @@ const art = (f) => `/games/${game.slug}/art/${f}`;
   </section>
 
   <section class="stage" data-frame-title={t(lang, 'game.frame')} data-stage data-src={b ? `${game.webgl}?v=${b.number}` : game.webgl}>
-    <img src={game.cover} alt={game.coverAlt ?? ''} class="pixel bg" width="640" height="360" />
+    <img src={game.cover} alt={game.coverAlt ?? ''} class:list={['bg', { pixel: game.pixelArt !== false }]} width="640" height="360" />
     <div class="shade" aria-hidden="true"></div>
     {playable ? (
       <div class="panel">
@@ -106,7 +106,7 @@ const art = (f) => `/games/${game.slug}/art/${f}`;
       <ul class="cast">
         {game.cast.map((c) => (
           <li class:list={{ boss: c.boss, small: c.small }}>
-            <div class="sprite"><img src={art(c.img)} alt="" class="pixel" width={c.boss ? 64 : c.small ? 16 : 32} height={c.boss ? 64 : c.small ? 16 : 32} loading="lazy" /></div>
+            <div class="sprite"><img src={art(c.img)} alt="" class:list={{ pixel: game.pixelArt !== false }} width={c.boss ? 64 : c.small ? 16 : 32} height={c.boss ? 64 : c.small ? 16 : 32} loading="lazy" /></div>
             <span class="n">{c.name}</span>
             <span class="r small muted">{c.role}</span>
           </li>

@@ -7,7 +7,7 @@ const game = gameIn(raw, lang);
 ---
 <a href={L(lang, `/games/${game.slug}/`)} class:list={['card', { big }]}>
   <div class="cover">
-    <img src={game.cover} alt={game.coverAlt ?? ''} class="pixel" loading={big ? 'eager' : 'lazy'} width="640" height="360" />
+    <img src={game.cover} alt={game.coverAlt ?? ''} class:list={{ pixel: game.pixelArt !== false }} loading={big ? 'eager' : 'lazy'} width="640" height="360" />
   </div>
   <div class="body">
     <div class="row" style="gap: 8px">

@@ -90,6 +90,7 @@ python3 scripts/import-story.py lanternkeeper ../LanternKeeper/docs/story
 
 게임 페이지 "개발 기록"은 두 칸으로 나뉘어요. 블로그에 올린 빌드(게임 JSON의 `build.rev`) 뒤에 쌓인 커밋은 **개발 중**, 그 전 것은 **v… · 빌드 N에 포함**. `scripts/publish-webgl.sh`로 새 빌드를 올리면 경계가 저절로 옮겨져요. 올린 뒤 새 커밋이 없으면 나누지 않고 한 목록으로 보여요.
 주요 단계 표시는 게임 JSON의 `milestones`에 `"커밋 메시지": "표시 이름"`으로.
+픽셀아트가 아닌 게임(InkDrop처럼 펜화)은 게임 JSON에 `"pixelArt": false`를 넣어요. 표지·등장 캐릭터 그림을 계단지게(pixelated) 키우지 않고 부드럽게 줄여 보여 줘요.
 
 ## 실행
 
