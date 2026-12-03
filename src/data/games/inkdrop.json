@@ -14,7 +14,7 @@
   "summary": "빈 양피지에 스케치하면 잉크 한 방울이 달려가 선을 긋고, 그 위에 마을을 꾸미는 게임. 그릴수록 새 색과 건물이 열리고 지도가 넓어져요.",
   "description": "InkDrop은 빈 양피지 위에 나만의 지도와 마을을 그리는 탑다운 꾸미기 게임이에요. 연필로 스케치하면 잉크 한 방울이 그 선을 따라 달려가 잉크 선으로 그려 주고, 닫힌 모양 안은 붓으로 칠해요. 건물과 소품은 도장으로 찍어 마을을 꾸미고, 그린 것은 언제든 고치거나 지울 수 있어요. 지도에 남은 잉크 선이 길어질수록 새 색·건물·소품이 열리고 양피지를 이어 붙여 지도가 넓어져요. 정해진 끝 없이, 위협도 없이 천천히 그리는 게임이에요.",
   "cover": "/games/inkdrop/art/cover.webp",
-  "coverAlt": "InkDrop 임시 표지: 양피지 위에 펜으로 그린 강과 다리, 호박색 길로 둘러싼 마을의 집·풍차·우물·장터와 주민 둘, 오른쪽에서 연필 스케치를 따라 선을 긋는 검은 잉크 방울과 분홍 지우개",
+  "coverAlt": "InkDrop 타이틀 그림: 나무 책상 위 양피지에 반쯤 그린 지도 — 강과 돌다리, 길을 따라 선 집·풍차·우물·장터와 주민 둘, 연필 스케치를 따라 달리며 검은 잉크 선을 긋는 잉크 방울과 뒤따르는 분홍 지우개, 책상 가장자리의 잉크병·연필·붓",
   "itch": "",
   "repo": "yoogeonhee0207/InkDrop",
   "world": {
@@ -65,7 +65,7 @@
     ],
     "summary": "Sketch on blank parchment and a single drop of ink runs over to ink your lines, then decorate a village on top. The more you draw, the more colors and buildings unlock and the wider the map grows.",
     "description": "InkDrop is a top-down decorating game where you draw your own map and village on blank parchment. Sketch with a pencil and a drop of ink runs along your sketch, turning it into ink lines; fill closed shapes with a brush. Stamp buildings and props to decorate your village, and fix or erase anything at any time. As the ink lines left on the map grow longer, new colors, buildings and props unlock, and you can attach more parchment to widen the map. No set ending and no threats — just slow, calm drawing.",
-    "coverAlt": "InkDrop temporary cover: a pen-drawn river and bridge on parchment, a village ringed by an amber road with a house, windmill, well, market stall and two villagers, and on the right a black ink drop inking a pencil sketch, followed by a pink eraser",
+    "coverAlt": "InkDrop title art: a half-finished map on parchment over a wooden desk — a river and stone bridge, a house, windmill, well and market stall along a road with two villagers, a black ink drop running along a pencil sketch and inking it, followed by a pink eraser, with an ink bottle, pencil and brush at the desk edges",
     "world": {
       "title": "World",
       "lines": [
