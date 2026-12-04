@@ -14,6 +14,21 @@ const altHref = alt ?? otherPath(path);
 // 맨 위 줄은 어디서나 같은 전체 메뉴. 주소가 /games/<게임>/… 이면 그 아래에 그 게임 구역의 메뉴 줄이 하나 더 붙는다.
 const zoneRaw = gameBySlug(path.match(/^(?:\/en)?\/games\/([^/]+)\//)?.[1]);
 const zone = zoneRaw ? gameIn(zoneRaw, lang) : null;
+// 게임 구역 테마 (게임 JSON theme): 강조색·잔디 색·늘 어두운 바탕·제목 글꼴·탭 아이콘. 블로그 전체는 global.css 기본값
+const theme = zoneRaw?.theme ?? null;
+const FONTS = { galmuri: { css: 'https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css', family: "'Galmuri11', var(--sans)" } };
+const font = theme?.headingFont ? FONTS[theme.headingFont] : null;
+const themeVars = theme
+  ? [
+      theme.accent && `--accent:${theme.accent}`,
+      theme.accentInk && `--accent-ink:${theme.accentInk}`,
+      theme.accentBg && `--accent-bg:${theme.accentBg}`,
+      ...(theme.heat ?? []).map((c, i) => `--heat-${i}:${c}`),
+      font && `--heading:${font.family}`,
+    ].filter(Boolean).join(';')
+  : undefined;
+const htmlClass = [theme?.dark && 'theme-dark', font && 'pixel-heading'].filter(Boolean).join(' ') || undefined;
+const icon = theme?.icon ?? '/favicon.svg';
 const nav = [
   { href: L(lang, '/'), label: t(lang, 'nav.home'), exact: true },
   { href: L(lang, '/games/'), label: t(lang, 'nav.games') },
@@ -28,7 +43,7 @@ const current = (n) => (n.exact ? path === n.href : path.startsWith(n.href)) && 
 const imageUrl = new URL(image, Astro.site ?? Astro.url).href;
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} class={htmlClass} style={themeVars}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,7 +54,9 @@ const imageUrl = new URL(image, Astro.site ?? Astro.url).href;
   <meta property="og:image" content={imageUrl} />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href={icon} type={icon.endsWith('.svg') ? 'image/svg+xml' : 'image/png'} />
+  {theme?.dark && <meta name="theme-color" content="#111317" />}
+  {font && <link rel="stylesheet" href={font.css} />}
   {!alt && <link rel="alternate" hreflang="ko" href={new URL(koPath, Astro.site ?? Astro.url).href} />}
   {!alt && <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site ?? Astro.url).href} />}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -93,7 +110,7 @@ const imageUrl = new URL(image, Astro.site ?? Astro.url).href;
   .site-header { border-bottom: 1px solid var(--line); }
   .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding-top: 14px; padding-bottom: 14px; }
   .logo { font-weight: 500; font-size: 18px; text-decoration: none; margin-right: auto; display: flex; align-items: center; gap: 10px; }
-  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--amber-bg); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-bg); }
   nav { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 15px; }
   nav a { text-decoration: none; padding: 10px 0; min-height: 44px; display: inline-flex; align-items: center; }
   nav a[aria-current] { color: var(--accent-ink); font-weight: 500; }
@@ -102,7 +119,7 @@ const imageUrl = new URL(image, Astro.site ?? Astro.url).href;
   /* 게임 구역 줄: 연한 바탕에 게임 이름 + 그 게임 메뉴 */
   .zone { background: var(--soft); border-top: 1px solid var(--line); }
   .zbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; }
-  .zname { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 700; font-size: 17px; text-decoration: none; margin-right: auto; }
+  .zname { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 700; font-size: 17px; text-decoration: none; margin-right: auto; font-family: var(--heading); }
   .zname .sq { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
   .zone nav a { position: relative; min-height: 48px; }
   .zone nav a[aria-current='page']::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); }

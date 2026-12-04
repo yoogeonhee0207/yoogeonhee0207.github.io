@@ -7,14 +7,17 @@
   --line-2: #eef0f3;
   --soft: #f6f7f9;
   --chip: #dfe2e7;
-  --accent: #e8a33d;
-  --accent-ink: #9a5a00;
+  /* 블로그 전체 강조색 (게임 구역은 게임 JSON theme이 덮어씀 — Base.astro) */
+  --accent: #5b6cf0;
+  --accent-ink: #3a49c9;
+  --accent-bg: #e4e7fd;
   --amber-bg: #fbeacc; --amber-fg: #7a4600;
   --blue-bg: #e7eefc;  --blue-fg: #24479a;  --blue: #3b6fd8;
   --green-bg: #e6f4ec; --green-fg: #1d6b45; --green: #2f9e6e;
   --gray-bg: #eef0f3;  --gray-fg: #3d424d;
   --stage: #14161b;
-  --heat-0: #eef0f3; --heat-1: #fbe3b4; --heat-2: #f4c46e; --heat-3: #e8a33d; --heat-4: #b8761c;
+  --heat-0: #eef0f3; --heat-1: #d6dbfb; --heat-2: #a9b3f6; --heat-3: #6f7ef0; --heat-4: #4352d6;
+  --heading: var(--sans);
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   --sans: 'IBM Plex Sans KR', system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif;
   color-scheme: light dark;
@@ -22,11 +25,19 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #111317; --ink: #eceef2; --ink-2: #c3c8d2; --muted: #9aa1ae; --line: #262a32; --line-2: #1f232a;
-    --soft: #181b21; --chip: #333844; --accent-ink: #f0b85c;
+    --soft: #181b21; --chip: #333844; --accent-ink: #a5b0ff; --accent-bg: #23284a;
     --amber-bg: #3a2a10; --amber-fg: #f5c77a; --blue-bg: #17233f; --blue-fg: #9db8f5;
     --green-bg: #12301f; --green-fg: #86d3a8; --gray-bg: #22262e; --gray-fg: #c3c8d2;
-    --heat-0: #1f232a; --heat-1: #4a3410; --heat-2: #7a5410; --heat-3: #c8862a; --heat-4: #f0b85c;
+    --heat-0: #1f232a; --heat-1: #232a52; --heat-2: #34408a; --heat-3: #5263d6; --heat-4: #9aa6ff;
   }
+}
+/* 게임 구역 테마: 늘 어두운 바탕 (게임 JSON theme.dark). 색 값은 위 어두운 화면과 같고, 강조색·잔디는 게임 theme이 덮어씀 */
+:root.theme-dark {
+  color-scheme: dark;
+  --bg: #111317; --ink: #eceef2; --ink-2: #c3c8d2; --muted: #9aa1ae; --line: #262a32; --line-2: #1f232a;
+  --soft: #181b21; --chip: #333844;
+  --amber-bg: #3a2a10; --amber-fg: #f5c77a; --blue-bg: #17233f; --blue-fg: #9db8f5;
+  --green-bg: #12301f; --green-fg: #86d3a8; --gray-bg: #22262e; --gray-fg: #c3c8d2;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 24px; }
@@ -34,7 +45,9 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 var(
 a { color: inherit; }
 a:hover { color: var(--accent-ink); }
 img { max-width: 100%; display: block; }
-h1, h2, h3 { line-height: 1.25; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: -0.02em; margin: 0; text-wrap: balance; font-family: var(--heading); }
+/* 픽셀 글꼴 제목(게임 theme.headingFont)은 글자 사이를 좁히지 않는다 */
+:root.pixel-heading h1, :root.pixel-heading h2, :root.pixel-heading h3 { letter-spacing: 0; line-height: 1.35; }
 p { margin: 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 

@@ -120,13 +120,13 @@ const types = [...new Set(commits.map((c) => c.type))].sort((a, b) => commits.fi
   .group[hidden] { display: none; }
   .group.dev { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
   .gh { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin: 0; padding: 12px 16px; background: var(--soft); border-bottom: 1px solid var(--line); }
-  .group.dev .gh { background: var(--amber-bg); border-bottom-color: color-mix(in srgb, var(--accent) 30%, var(--line)); }
+  .group.dev .gh { background: var(--accent-bg); border-bottom-color: color-mix(in srgb, var(--accent) 30%, var(--line)); }
   .gt { font-weight: 700; font-size: 15px; }
-  .group.dev .gt { color: var(--amber-fg); }
-  .group.dev .gh .muted { color: var(--amber-fg); opacity: .8; }
+  .group.dev .gt { color: var(--accent-ink); }
+  .group.dev .gh .muted { color: var(--accent-ink); opacity: .8; }
   .tag { font-size: 13px; font-weight: 500; padding: 1px 8px; border-radius: 6px; background: var(--bg); border: 1px solid var(--chip); }
   .count { margin-left: auto; font-size: 12px; color: var(--muted); }
-  .group.dev .count { color: var(--amber-fg); }
+  .group.dev .count { color: var(--accent-ink); }
   .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); animation: live 2s infinite; }
   @keyframes live { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
   @media (prefers-reduced-motion: reduce) { .live { animation: none; } }
