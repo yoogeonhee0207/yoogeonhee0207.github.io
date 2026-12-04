@@ -11,6 +11,10 @@
       #unity-canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
       #loading { position: absolute; left: 25%; right: 25%; top: 50%; height: 6px; margin-top: -3px; background: rgba(40, 32, 24, 0.2); border-radius: 3px; overflow: hidden; }
       #loading-fill { width: 0; height: 100%; background: #1a171f; }
+      /* 로딩 선 끝을 달리는 잉크 (게임의 달리기 그림 4장을 번갈아, 통통 튀며) */
+      #loading-ink { position: absolute; left: 25%; bottom: 50%; height: 9%; margin-bottom: 4px; transform: translateX(-50%); pointer-events: none; }
+      #loading-ink img { height: 100%; display: block; animation: ink-hop 0.36s ease-in-out infinite alternate; }
+      @keyframes ink-hop { from { transform: translateY(0); } to { transform: translateY(-22%); } }
       #warning { position: absolute; left: 0; right: 0; top: 0; font: 14px sans-serif; text-align: center; }
     </style>
     <!-- play-icons -->
@@ -23,6 +27,7 @@
     <div id="stage">
       <canvas id="unity-canvas" width="1280" height="720" tabindex="-1"></canvas>
       <div id="loading"><div id="loading-fill"></div></div>
+      <div id="loading-ink"><img src="TemplateData/ink_move_01.png" alt=""></div>
       <div id="warning"></div>
     </div>
     <script>
@@ -78,12 +83,22 @@
       script.onload = function () {
         var loading = document.querySelector("#loading");
         var fill = document.querySelector("#loading-fill");
+        var ink = document.querySelector("#loading-ink");
+        var inkImg = ink.querySelector("img"), inkFrame = 0;
+        for (var i = 1; i <= 4; i++) new Image().src = "TemplateData/ink_move_0" + i + ".png";   // 미리 받아 깜빡이지 않게
+        var inkTimer = setInterval(function () {
+          inkFrame = (inkFrame + 1) % 4;
+          inkImg.src = "TemplateData/ink_move_0" + (inkFrame + 1) + ".png";
+        }, 120);
         createUnityInstance(canvas, config, function (progress) {
           fill.style.width = 100 * progress + "%";
+          ink.style.left = (25 + 50 * progress) + "%";   // #loading 은 화면 가로 25%~75%
         }).then(function (instance) {
           unityModule = instance.Module;
           fit();
           loading.style.display = "none";
+          ink.style.display = "none";
+          clearInterval(inkTimer);
         }).catch(function (message) {
           showBanner(String(message), "error");
         });
