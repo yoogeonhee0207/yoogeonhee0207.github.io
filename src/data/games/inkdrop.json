@@ -276,7 +276,7 @@
     {
       "title": "잉크 · 지우개",
       "img": "gallery_characters.webp",
-      "width": 1062,
+      "width": 932,
       "height": 282,
       "text": "잉크 대기·이동·그리기, 지우개 대기·따라가기·지우기",
       "alt": "잉크와 지우개 그림 모음"
@@ -284,9 +284,9 @@
     {
       "title": "주민 12명",
       "img": "gallery_villagers.webp",
-      "width": 1322,
-      "height": 802,
-      "text": "옷을 함께 그린 주민 12명의 대기·걷기 4장 — 집 주민과 일터마다 생기는 일꾼, 한 줄에 둘씩",
+      "width": 672,
+      "height": 1582,
+      "text": "옷을 함께 그린 주민 12명의 대기·걷기 4장, 주민마다 한 줄 — 집 주민과 일터마다 생기는 일꾼",
       "alt": "주민 12명의 대기·걷기 그림 모음"
     },
     {
@@ -308,8 +308,8 @@
     {
       "title": "동물",
       "img": "gallery_animals.webp",
-      "width": 1322,
-      "height": 412,
+      "width": 672,
+      "height": 802,
       "text": "양·소·말·오리 가족·닭·고양이의 대기와 걷기",
       "alt": "동물 여섯 종의 걷기 그림 모음"
     },
@@ -324,8 +324,8 @@
     {
       "title": "면 무늬",
       "img": "gallery_fills.webp",
-      "width": 1062,
-      "height": 282,
+      "width": 542,
+      "height": 412,
       "text": "칠한 면 위에 흩어 그리는 물결·풀·자갈 표시",
       "alt": "면 무늬 표시 모음"
     },
@@ -557,7 +557,7 @@
       },
       {
         "title": "12 villagers",
-        "text": "Idle and 4 walking frames for the twelve villagers drawn with their clothes — house residents and the workers each workplace brings, two per row",
+        "text": "Idle and 4 walking frames for the twelve villagers drawn with their clothes — one villager per row — house residents and the workers each workplace brings",
         "alt": "Twelve villagers idle and walking"
       },
       {

@@ -12,10 +12,14 @@
   - 결과는 public/games/<slug>/art/gallery_<이름>.webp. 게임 JSON "gallery"(제목·크기·설명)는 직접 적는다.
   - 픽셀아트 게임은 scripts/make-gallery.py (정수배 확대·파일 이름 앞머리로 나눔).
 """
+import re
 import sys
 from pathlib import Path
 
 from PIL import Image
+
+# 프레임 꼬리: char_ink_move_01 → char_ink, char_villager_baker_idle → char_villager_baker
+FRAME = re.compile(r"_(idle|walk|move|draw|erase|follow|run|atk|hurt|fall)(_\d+)?$|_\d+$")
 
 
 def main():
@@ -57,19 +61,41 @@ def main():
         if not files:
             print(f"  {name}: 그림 없음 ({sub})")
             continue
+        # 같은 것끼리 모으고 그 안에서는 대기(_idle) 그림을 맨 앞에
+        first = {}
+        for i, p in enumerate(files):
+            first.setdefault(FRAME.sub("", p.stem), i)
+        files.sort(key=lambda p: (first[FRAME.sub("", p.stem)], 0 if "_idle" in p.stem else 1, p.name))
         n = len(files)
-        c = min(ncols, n)
-        rows = -(-n // c)
+        # 자리 정하기: 같은 것의 여러 장(꼬리를 뗀 이름이 같은 그림 둘 이상)은 줄을 혼자 쓰고(잉크 한 줄, 지우개 한 줄),
+        # 한 장뿐인 것(건물·소품 등)은 한 줄에 ncols개씩 이어 놓는다 (2026-12-05 사용자 결정)
+        groups = {}
+        for p in files:
+            groups.setdefault(FRAME.sub("", p.stem), []).append(p)
+        slots, r, col = [], 0, 0
+        for p in files:
+            key = FRAME.sub("", p.stem)
+            many = len(groups[key]) > 1
+            if many and groups[key][0] == p and col:   # 여러 장 묶음의 첫 장: 새 줄에서 시작
+                r, col = r + 1, 0
+            if col >= ncols:
+                r, col = r + 1, 0
+            slots.append((p, r, col))
+            col += 1
+            if many and groups[key][-1] == p:          # 여러 장 묶음의 끝: 다음은 새 줄
+                r, col = r + 1, 0
+        rows = (max(rr for _, rr, cc in slots) + 1) if slots else 0
+        c = max(cc for _, rr, cc in slots) + 1
         W = pad * 2 + c * cell + (c - 1) * gap
         H = pad * 2 + rows * cell + (rows - 1) * gap
         sheet = Image.new("RGB", (W, H), bg)
-        for i, p in enumerate(files):
+        for p, rr, cc in slots:
             im = Image.open(p).convert("RGBA")
             k = min(1.0, cell / im.width, cell / im.height)
             if k < 1:
                 im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
-            x = pad + (i % c) * (cell + gap) + (cell - im.width) // 2
-            y = pad + (i // c) * (cell + gap) + (cell - im.height)  # 칸 바닥에 맞춰 놓는다
+            x = pad + cc * (cell + gap) + (cell - im.width) // 2
+            y = pad + rr * (cell + gap) + (cell - im.height)  # 칸 바닥에 맞춰 놓는다
             sheet.paste(im, (x, y), im)
         path = out / f"gallery_{name}.webp"
         sheet.save(path, quality=88, method=6)

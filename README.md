@@ -67,9 +67,9 @@ scripts/publish-webgl.sh lanternkeeper ../LanternKeeper --pre-method SpriteLibra
 
 **픽셀아트가 아닌 게임의 에셋 모음: `scripts/make-gallery-folders.py`**
 ```
-../.venv/bin/python scripts/make-gallery-folders.py inkdrop ../InkDrop/Assets/Resources/Art --bg '#fbf5e8' "characters=Chars/char_ink*.png,Chars/char_eraser*.png" "villagers=Chars/char_villager_*.png@10" buildings=Buildings props=Props "animals=Animals@10" mountains=Mountains fills=Fills ui=UI
+../.venv/bin/python scripts/make-gallery-folders.py inkdrop ../InkDrop/Assets/Resources/Art --bg '#fbf5e8' "characters=Chars/char_ink*.png,Chars/char_eraser*.png" "villagers=Chars/char_villager_*.png" buildings=Buildings props=Props animals=Animals mountains=Mountains fills=Fills ui=UI
 ```
-폴더 하나(또는 `하위폴더/패턴*.png,패턴` 묶음, 끝에 `@10`처럼 한 줄 칸 수)가 모음 그림 한 장(`gallery_<이름>.webp`)이 돼요. 그림을 칸 안에 비율대로 줄여(키우지는 않음) 줄지어 놓고, 바탕은 `--bg` 색(게임 JSON `theme.vars`의 `gallery-bg`와 같게). 게임 JSON에 `"pixelArt": false`를 두면 에셋·표지·등장 캐릭터 그림을 도트처럼 각지게 키우지 않아요.
+폴더 하나(또는 `하위폴더/패턴*.png,패턴` 묶음, 끝에 `@10`처럼 한 줄 칸 수)가 모음 그림 한 장(같은 것의 여러 장 — 걷기 같은 움직임 — 은 줄을 혼자 써요: 잉크 한 줄, 지우개 한 줄)(`gallery_<이름>.webp`)이 돼요. 그림을 칸 안에 비율대로 줄여(키우지는 않음) 줄지어 놓고, 바탕은 `--bg` 색(게임 JSON `theme.vars`의 `gallery-bg`와 같게). 게임 JSON에 `"pixelArt": false`를 두면 에셋·표지·등장 캐릭터 그림을 도트처럼 각지게 키우지 않아요.
 
 **소설: `scripts/import-story.py <게임 slug> <원고 폴더>`**
 ```
