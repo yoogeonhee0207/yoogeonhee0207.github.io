@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+    <title>InkDrop</title>
+    <style>
+      /* 게임 화면은 16:9 고정. 창에 들어가는 가장 큰 크기로 가운데에 놓고, 남는 쪽은 어두운 바탕으로 채운다. */
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #2b241b; }
+      #stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #ede3c7; }
+      #unity-canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+      #loading { position: absolute; left: 25%; right: 25%; top: 50%; height: 6px; margin-top: -3px; background: rgba(40, 32, 24, 0.2); border-radius: 3px; overflow: hidden; }
+      #loading-fill { width: 0; height: 100%; background: #1a171f; }
+      #warning { position: absolute; left: 0; right: 0; top: 0; font: 14px sans-serif; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="unity-canvas" width="1280" height="720" tabindex="-1"></canvas>
+      <div id="loading"><div id="loading-fill"></div></div>
+      <div id="warning"></div>
+    </div>
+    <script>
+      var ASPECT = 16 / 9;
+      // 창이 작아도 게임은 세로 MIN_HEIGHT 픽셀 이상으로 그리고 브라우저가 줄여 보여 준다 (적은 픽셀로 그려 뿌옇게 되지 않게).
+      // 그리는 양은 많아야 1280×720 화면 하나 — 창이 크거나 브라우저 배율이 높으면 브라우저 배율 그대로.
+      var MIN_HEIGHT = 720, MAX_SCALE = 3;
+      var unityModule = null, renderScale = 1;
+      var stage = document.querySelector("#stage");
+      var canvas = document.querySelector("#unity-canvas");
+
+      function fit() {
+        var w = window.innerWidth, h = window.innerHeight;
+        // 세로로 든 휴대폰(터치 기기)은 창 전체를 쓴다 — 게임이 세로임을 알아채고 '가로로 돌려 주세요' 안내를 띄운다.
+        // PC의 길쭉한 창은 그냥 16:9로 줄여 보여 준다.
+        var portrait = h > w && window.matchMedia("(pointer: coarse)").matches;
+        var width = portrait ? w : Math.min(w, h * ASPECT);
+        stage.style.width = Math.floor(width) + "px";
+        var height = portrait ? h : Math.floor(width / ASPECT);
+        stage.style.height = height + "px";
+        var dpr = window.devicePixelRatio || 1;
+        renderScale = Math.max(dpr, Math.min(MAX_SCALE, MIN_HEIGHT / Math.max(1, Math.min(height, width))));
+        if (unityModule) unityModule.devicePixelRatio = renderScale;
+      }
+      window.addEventListener("resize", fit);
+      fit();
+
+      function showBanner(msg, type) {
+        var box = document.querySelector("#warning");
+        var div = document.createElement("div");
+        div.innerHTML = msg;
+        div.style = "padding: 8px; background: " + (type == "error" ? "#c0392b; color: #fff" : "#f4d03f");
+        box.appendChild(div);
+        if (type != "error") setTimeout(function () { box.removeChild(div); }, 5000);
+      }
+
+      // 빌드 파일 주소는 "Build/파일?v=1" 글자 그대로 둔다 — 블로그의 올리기 스크립트가 이 모양을 찾아 ?v=빌드번호 를 붙인다.
+      var config = {
+        arguments: [],
+        dataUrl: "Build/WebGL.data.unityweb?v=1",
+        frameworkUrl: "Build/WebGL.framework.js.unityweb?v=1",
+        codeUrl: "Build/WebGL.wasm.unityweb?v=1",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "yoogeonhee0207",
+        productName: "InkDrop",
+        productVersion: "1.0",
+        showBanner: showBanner,
+        devicePixelRatio: renderScale,
+      };
+
+      var script = document.createElement("script");
+      script.src = "Build/WebGL.loader.js?v=1";
+      script.onload = function () {
+        var loading = document.querySelector("#loading");
+        var fill = document.querySelector("#loading-fill");
+        createUnityInstance(canvas, config, function (progress) {
+          fill.style.width = 100 * progress + "%";
+        }).then(function (instance) {
+          unityModule = instance.Module;
+          fit();
+          loading.style.display = "none";
+        }).catch(function (message) {
+          showBanner(String(message), "error");
+        });
+      };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>
