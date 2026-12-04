@@ -32,9 +32,9 @@ const themeVars = theme
     ].filter(Boolean).join(';')
   : undefined;
 const htmlClass = [theme?.dark && 'theme-dark', theme?.light && 'theme-light', font && 'custom-heading', font?.hand && 'hand-heading'].filter(Boolean).join(' ') || undefined;
-// 탭 아이콘: 블로그 전체는 '게임기 + yoo' 그림(public/favicon.png·apple-touch-icon.png), 게임 구역은 theme.icon
+// 탭 아이콘: 블로그 전체는 '게임기 + yoo' 그림(public/favicon.png·apple-touch-icon.png), 게임 구역은 theme.icon(탭 64px)·theme.iconTouch(홈 화면 180px)
 // 주소 끝 ?v=: 브라우저(특히 사파리)가 예전 탭 아이콘을 붙들고 있지 않게 — 아이콘 그림을 바꾸면 숫자를 올린다
-const ICON_V = 2;
+const ICON_V = 3;
 const icon = `${theme?.icon ?? '/favicon.png'}?v=${ICON_V}`;
 const nav = [
   { href: L(lang, '/'), label: t(lang, 'nav.home'), exact: true },
@@ -63,7 +63,7 @@ const imageUrl = new URL(image, Astro.site ?? Astro.url).href;
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href={icon} sizes={theme?.icon ? undefined : "64x64"} type="image/png" />
   {!theme?.icon && <link rel="icon" href={`/favicon-32.png?v=${ICON_V}`} sizes="32x32" type="image/png" />}
-  <link rel="apple-touch-icon" href={`${theme?.icon ?? '/apple-touch-icon.png'}?v=${ICON_V}`} />
+  <link rel="apple-touch-icon" href={`${theme?.iconTouch ?? theme?.icon ?? '/apple-touch-icon.png'}?v=${ICON_V}`} />
   {theme?.dark && <meta name="theme-color" content="#111317" />}
   {font && <link rel="stylesheet" href={font.css} />}
   {!alt && <link rel="alternate" hreflang="ko" href={new URL(koPath, Astro.site ?? Astro.url).href} />}
