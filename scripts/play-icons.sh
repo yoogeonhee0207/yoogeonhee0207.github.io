@@ -8,7 +8,7 @@ SLUG=${1:?사용법: scripts/play-icons.sh <slug>}
 BLOG=$(cd "$(dirname "$0")/.." && pwd)
 GAME_JSON="$BLOG/src/data/games/$SLUG.json"
 PAGE="$BLOG/public/games/$SLUG/play/index.html"
-V=4   # src/layouts/Base.astro 의 ICON_V 와 같게 (아이콘 그림을 바꾸면 둘 다 올린다)
+V=5   # src/layouts/Base.astro 의 ICON_V 와 같게 (아이콘 그림을 바꾸면 둘 다 올린다)
 [ -f "$PAGE" ] || { echo "[play-icons] 플레이 페이지가 없습니다: $PAGE" >&2; exit 1; }
 jfield() { sed -n "s/.*\"$1\"[[:space:]]*:[[:space:]]*\"\([^\"]*\)\".*/\1/p" "$GAME_JSON" | head -1; }
 ICON=$(jfield icon); TOUCH=$(jfield iconTouch); TITLE=$(jfield title)
