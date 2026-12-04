@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PostList from '../../../components/PostList.astro';
-import { posts, games, postsFor, gameIn } from '../../../lib/data.js';
+import { posts, games, postsFor, gameIn, gameStyle } from '../../../lib/data.js';
 import { langOf, withLang, L, t } from '../../../lib/i18n.js';
 
 export const getStaticPaths = () => withLang();
@@ -16,7 +16,7 @@ const withPosts = games.filter((g) => postsFor(g.slug).length > 0);
   {withPosts.length > 0 && (
     <p class="by small">
       <span class="muted">{t(lang, 'blog.byGame')}</span>
-      {withPosts.map((g) => <a href={L(lang, `/games/${g.slug}/blog/`)}>{gameIn(g, lang).title} <span class="muted">{postsFor(g.slug).length}</span></a>)}
+      {withPosts.map((g) => <a class="gvar" style={gameStyle(g)} href={L(lang, `/games/${g.slug}/blog/`)}>{gameIn(g, lang).title} <span class="muted">{postsFor(g.slug).length}</span></a>)}
     </p>
   )}
   {posts.length === 0 ? (
@@ -30,5 +30,5 @@ const withPosts = games.filter((g) => postsFor(g.slug).length > 0);
   h1 { font-size: 36px; }
   .lead { margin-top: 10px; color: var(--ink-2); font-size: 17px; }
   .by { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
-  .by a { color: var(--accent-ink); font-weight: 500; text-decoration: none; }
+  .by a { color: var(--g); font-weight: 500; text-decoration: none; }
 </style>

@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Heatmap from '../../components/Heatmap.astro';
-import { siteIn, games, gameBySlug, gameIn, allCommits, allDaily, sumDaily, dailyFor, posts, postsFor, storyFor, fmtDate, STATUS } from '../../lib/data.js';
+import { siteIn, games, gameBySlug, gameIn, allCommits, allDaily, sumDaily, dailyFor, posts, postsFor, storyFor, fmtDate, STATUS, gameStyle } from '../../lib/data.js';
 import { langOf, withLang, L, t, num } from '../../lib/i18n.js';
 
 export const getStaticPaths = () => withLang();
@@ -57,7 +57,7 @@ const stats = [
     </div>
     <ul class="games">
       {rows.map((r, i) => (
-        <li>
+        <li class="gvar" style={gameStyle(r.game)}>
           <span class="no mono muted" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <div class="main">
             <div class="row" style="gap: 6px 10px">
@@ -90,7 +90,7 @@ const stats = [
             <li>
               <time class="mono small muted" datetime={c.date}>{fmtDate(c.date)}</time>
               <span class={`type ${c.type}`}>{c.type}</span>
-              <span class="msg" lang="ko"><a href={L(lang, `/games/${c.slug}/#devlog`)} class="g">{gameIn(gameBySlug(c.slug), lang).title}</a> {c.msg}</span>
+              <span class="msg" lang="ko"><a href={L(lang, `/games/${c.slug}/#devlog`)} class="g gvar" style={gameStyle(gameBySlug(c.slug))}>{gameIn(gameBySlug(c.slug), lang).title}</a> {c.msg}</span>
             </li>
           ))}
         </ul>
@@ -139,7 +139,7 @@ const stats = [
   .games .en { font-size: 15px; color: var(--muted); }
   .games .sum { color: var(--ink-2); font-size: 15px; max-width: 680px; }
   .links { display: flex; flex-wrap: wrap; gap: 2px 18px; align-items: center; margin-top: 4px; }
-  .links a { color: var(--accent-ink); font-weight: 500; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
+  .links a { color: var(--g); font-weight: 500; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
   .links .when { margin-left: auto; }
 
   .split { display: flex; flex-wrap: wrap; gap: 48px; }
@@ -148,7 +148,7 @@ const stats = [
   .log { list-style: none; margin: 0; padding: 0; }
   .log li { display: grid; grid-template-columns: 3.2em 4.2em minmax(0, 1fr); gap: 0 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line-2); font-size: 15px; }
   .log .type { justify-self: start; }
-  .log .g { color: var(--muted); text-decoration: none; margin-right: 4px; }
+  .log .g { color: var(--g); text-decoration: none; margin-right: 4px; }
   .log .msg { overflow-wrap: anywhere; }
   .post { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line-2); text-decoration: none; }
   .post .t { font-weight: 500; }

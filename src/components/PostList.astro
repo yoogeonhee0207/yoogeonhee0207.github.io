@@ -1,5 +1,5 @@
 ---
-import { fmtDate, gameBySlug, gameIn } from '../lib/data.js';
+import { fmtDate, gameBySlug, gameIn, gameStyle } from '../lib/data.js';
 import { langOf, t } from '../lib/i18n.js';
 const lang = langOf(Astro.url.pathname); // 영어 페이지에서도 글은 한국어 — 'Korean' 표시
 // posts: 글 목록 (최신 먼저). showGame: 여러 게임 글이 섞인 목록에서 어느 게임 글인지 보여 준다.
@@ -12,7 +12,7 @@ const { posts = [], showGame = false } = Astro.props;
         <time class="mono small muted" datetime={p.date}>{fmtDate(p.date, true)}</time>
         <span class="t" lang="ko">{p.title}{lang === 'en' && <span class="ko-tag mono">{t(lang, 'koreanOnly')}</span>}</span>
         {(p.description || (showGame && p.game)) && (
-          <span class="d small muted">{showGame && p.game && <span class="g">{gameIn(gameBySlug(p.game), lang).title}</span>}<span lang="ko">{p.description}</span></span>
+          <span class="d small muted">{showGame && p.game && <span class="g gvar" style={gameStyle(gameBySlug(p.game))}>{gameIn(gameBySlug(p.game), lang).title}</span>}<span lang="ko">{p.description}</span></span>
         )}
       </a>
     </li>
@@ -25,7 +25,7 @@ const { posts = [], showGame = false } = Astro.props;
   .list a { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 2px 16px; padding: 18px 0; border-bottom: 1px solid var(--line-2); text-decoration: none; }
   .t { font-weight: 500; font-size: 17px; }
   .d { grid-column: 2; }
-  .g { color: var(--accent-ink); font-weight: 500; }
+  .g { color: var(--g); font-weight: 500; }
   .g::after { content: ' · '; color: var(--muted); font-weight: 400; }
   @media (max-width: 560px) { .list a { grid-template-columns: minmax(0, 1fr); } .d { grid-column: 1; } }
 </style>

@@ -14,7 +14,7 @@
   "summary": "빈 양피지에 스케치하면 잉크 한 방울이 달려가 선을 긋고, 그 위에 마을을 꾸미는 게임. 그릴수록 새 색과 건물이 열리고 지도가 넓어져요.",
   "description": "InkDrop은 빈 양피지 위에 나만의 지도와 마을을 그리는 탑다운 꾸미기 게임이에요. 연필로 스케치하면 잉크 한 방울이 그 선을 따라 달려가 잉크 선으로 그려 주고, 닫힌 모양 안은 붓으로 칠해요. 건물과 소품은 도장으로 찍어 마을을 꾸미고, 그린 것은 언제든 고치거나 지울 수 있어요. 지도에 남은 잉크 선이 길어질수록 새 색·건물·소품이 열리고 양피지를 이어 붙여 지도가 넓어져요. 정해진 끝 없이, 위협도 없이 천천히 그리는 게임이에요.",
   "cover": "/games/inkdrop/art/cover.webp",
-  "theme": {"light": true, "accent": "#c4553a", "accentInk": "#9a3b25", "accentBg": "#f6dfd2", "heat": ["#efe3c9", "#f1c9b6", "#e3967a", "#c4553a", "#8e3420"], "headingFont": "nanumpen", "icon": "/games/inkdrop/art/favicon.png", "vars": {"bg": "#fbf5e8", "soft": "#f4ead3", "line": "#e7d9bb", "line-2": "#efe4cb", "chip": "#dccaa5"}},
+  "theme": {"label": "#9a3b25", "labelDark": "#e8a088", "light": true, "accent": "#c4553a", "accentInk": "#9a3b25", "accentBg": "#f6dfd2", "heat": ["#efe3c9", "#f1c9b6", "#e3967a", "#c4553a", "#8e3420"], "headingFont": "nanumpen", "icon": "/games/inkdrop/art/favicon.png", "vars": {"bg": "#fbf5e8", "soft": "#f4ead3", "line": "#e7d9bb", "line-2": "#efe4cb", "chip": "#dccaa5"}},
   "coverAlt": "InkDrop 타이틀 그림: 나무 책상 위 양피지에 반쯤 그린 지도 — 강과 돌다리, 길을 따라 선 집·풍차·우물·장터와 주민 둘, 연필 스케치를 따라 달리며 검은 잉크 선을 긋는 잉크 방울과 뒤따르는 분홍 지우개, 책상 가장자리의 잉크병·연필·붓",
   "itch": "",
   "repo": "yoogeonhee0207/InkDrop",

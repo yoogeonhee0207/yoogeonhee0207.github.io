@@ -129,3 +129,9 @@ export const daysAgo = (date, lang = 'ko') => {
   const diff = Math.round((new Date(kstToday()) - new Date(date)) / 86400000);
   return diff <= 0 ? t(lang, 'ago.today') : diff === 1 ? t(lang, 'ago.yesterday') : t(lang, 'ago.days', diff);
 };
+
+// 블로그 전체 목록에서 그 게임의 이름표 색 (게임 JSON theme.label·labelDark). class="gvar"와 함께 style에 넣는다
+export const gameStyle = (game) => {
+  const th = (game && (game.theme ?? gameBySlug(game.slug)?.theme)) || {};
+  return [th.label && `--game:${th.label}`, th.labelDark && `--game-dark:${th.labelDark}`].filter(Boolean).join(';') || undefined;
+};

@@ -106,3 +106,9 @@ p { margin: 0; }
 .prose blockquote { margin-left: 0; padding-left: 16px; border-left: 3px solid var(--line); color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* 블로그 전체 목록에서 게임 이름·링크를 그 게임 색으로 (data.js gameStyle → class="gvar" style="--game…") */
+.gvar { --g: var(--game, var(--accent-ink)); }
+@media (prefers-color-scheme: dark) { .gvar { --g: var(--game-dark, var(--accent-ink)); } }
+:root.theme-dark .gvar { --g: var(--game-dark, var(--accent-ink)); }
+:root.theme-light .gvar { --g: var(--game, var(--accent-ink)); }
