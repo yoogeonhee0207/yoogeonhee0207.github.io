@@ -32,7 +32,8 @@ const themeVars = theme
     ].filter(Boolean).join(';')
   : undefined;
 const htmlClass = [theme?.dark && 'theme-dark', theme?.light && 'theme-light', font && 'custom-heading', font?.hand && 'hand-heading'].filter(Boolean).join(' ') || undefined;
-const icon = theme?.icon ?? '/favicon.svg';
+// 탭 아이콘: 블로그 전체는 '게임기 + yoo' 그림(public/favicon.png·apple-touch-icon.png), 게임 구역은 theme.icon
+const icon = theme?.icon ?? '/favicon.png';
 const nav = [
   { href: L(lang, '/'), label: t(lang, 'nav.home'), exact: true },
   { href: L(lang, '/games/'), label: t(lang, 'nav.games') },
@@ -59,6 +60,7 @@ const imageUrl = new URL(image, Astro.site ?? Astro.url).href;
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href={icon} type={icon.endsWith('.svg') ? 'image/svg+xml' : 'image/png'} />
+  <link rel="apple-touch-icon" href={theme?.icon ?? '/apple-touch-icon.png'} />
   {theme?.dark && <meta name="theme-color" content="#111317" />}
   {font && <link rel="stylesheet" href={font.css} />}
   {!alt && <link rel="alternate" hreflang="ko" href={new URL(koPath, Astro.site ?? Astro.url).href} />}
