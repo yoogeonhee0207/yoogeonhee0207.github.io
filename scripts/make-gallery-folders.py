@@ -2,7 +2,7 @@
 """픽셀아트가 아닌 게임(InkDrop처럼 펜화·수채 그림)의 에셋 모음 그림 — 폴더 하나 = 모음 그림 한 장.
 
 사용법 (Pillow가 있는 파이썬으로)
-  ../.venv/bin/python scripts/make-gallery-folders.py <slug> <게임 그림 폴더> [--bg #fbf5e8] [--cell 120] [--cols 8] 이름=하위폴더 …
+  ../.venv/bin/python scripts/make-gallery-folders.py <slug> <게임 그림 폴더> [--bg #fbf5e8] [--cell 120] [--cols 8] 이름=하위폴더(또는 패턴,패턴) …
   예) ../.venv/bin/python scripts/make-gallery-folders.py inkdrop ../InkDrop/Assets/Resources/Art \\
         --bg '#fbf5e8' characters=Chars buildings=Buildings props=Props animals=Animals mountains=Mountains fills=Fills ui=UI
 
@@ -41,7 +41,14 @@ def main():
     gap, pad = 10, 16
     for pair in pairs:
         name, sub = pair.split("=", 1)
-        files = sorted(p for p in (Path(folder) / sub).glob("*.png"))
+        # 하위폴더 하나, 또는 쉼표로 이은 패턴들 (예: Chars/char_ink*.png,Chars/char_eraser*.png)
+        pats = sub.split(",") if ("*" in sub or "," in sub) else [f"{sub}/*.png"]
+        files, seen = [], set()
+        for pat in pats:  # 패턴 순서대로, 패턴 안에서는 이름순
+            for p in sorted(Path(folder).glob(pat)):
+                if p not in seen:
+                    seen.add(p)
+                    files.append(p)
         if not files:
             print(f"  {name}: 그림 없음 ({sub})")
             continue

@@ -73,7 +73,8 @@ grep -q '"webgl"[[:space:]]*:' "$GAME_JSON" || stop "$SLUG.json에 \"webgl\" 항
 [ -f "$PROJECT/ProjectSettings/ProjectVersion.txt" ] || stop "Unity 프로젝트가 아닙니다: $PROJECT"
 
 # 게임 JSON의 "build": { "number", "version", "date", "rev" } 에서 지난 빌드 정보를 읽는다
-BUILD_OBJ=$(sed -n 's/.*"build"[[:space:]]*:[[:space:]]*{\([^}]*\)}.*/\1/p' "$GAME_JSON" | head -1)
+# (여러 줄로 적혀 있어도 읽는다 — JSON을 다시 쓰면 build가 여러 줄이 될 수 있음)
+BUILD_OBJ=$(perl -0ne 'print $1 if /"build"\s*:\s*\{([^}]*)\}/s' "$GAME_JSON" | tr '\n' ' ')
 bfield() { printf '%s' "$BUILD_OBJ" | sed -n "s/.*\"$1\"[[:space:]]*:[[:space:]]*\"\{0,1\}\([^\",]*\).*/\1/p" | tr -d ' '; }
 PREV_BUILD=$(bfield number); PREV_VER=$(bfield version); PREV_REV=$(bfield rev)
 NEXT_BUILD=$(( ${PREV_BUILD:-0} + 1 ))
