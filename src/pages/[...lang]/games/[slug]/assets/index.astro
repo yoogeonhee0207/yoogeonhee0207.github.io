@@ -23,7 +23,7 @@ const art = (f) => `/games/${game.slug}/art/${f}`;
     {game.gallery.map((g, i) => (
       <figure id={`g${i + 1}`}>
         <figcaption><span class="n">{g.title}</span><span class="small muted">{g.text}</span></figcaption>
-        <a href={art(g.img)} aria-label={t(lang, 'assets.zoom', g.title)}><img src={art(g.img)} alt={g.alt ?? g.title} width={g.width} height={g.height} loading={i === 0 ? 'eager' : 'lazy'} /></a>
+        <a href={art(g.img)} aria-label={t(lang, 'assets.zoom', g.title)}><img class:list={{ smooth: game.pixelArt === false }} src={art(g.img)} alt={g.alt ?? g.title} width={g.width} height={g.height} loading={i === 0 ? 'eager' : 'lazy'} /></a>
       </figure>
     ))}
   </div>
@@ -39,6 +39,7 @@ const art = (f) => `/games/${game.slug}/art/${f}`;
   .gallery figure { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; scroll-margin-top: 24px; }
   .gallery figcaption { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
   .gallery .n { font-weight: 700; font-size: 18px; }
-  .gallery a { display: grid; place-items: center; background: #16181d; padding: 12px; }
+  .gallery a { display: grid; place-items: center; background: var(--gallery-bg, #16181d); padding: 12px; }
   .gallery img { display: block; max-width: 100%; height: auto; image-rendering: pixelated; }
+  .gallery img.smooth { image-rendering: auto; }
 </style>

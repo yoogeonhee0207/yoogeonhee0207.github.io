@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""픽셀아트가 아닌 게임(InkDrop처럼 펜화·수채 그림)의 에셋 모음 그림 — 폴더 하나 = 모음 그림 한 장.
+
+사용법 (Pillow가 있는 파이썬으로)
+  ../.venv/bin/python scripts/make-gallery-folders.py <slug> <게임 그림 폴더> [--bg #fbf5e8] [--cell 120] [--cols 8] 이름=하위폴더 …
+  예) ../.venv/bin/python scripts/make-gallery-folders.py inkdrop ../InkDrop/Assets/Resources/Art \\
+        --bg '#fbf5e8' characters=Chars buildings=Buildings props=Props animals=Animals mountains=Mountains fills=Fills ui=UI
+
+하는 일
+  - 하위 폴더의 png를 이름순으로, 칸(--cell px) 안에 비율대로 맞춰(키우지는 않음) --cols 개씩 줄지어 놓는다.
+  - 바탕은 --bg 색으로 칠한다 (투명 그림의 검정 펜선이 보이게 — 게임 JSON theme.vars의 gallery-bg와 같은 색).
+  - 결과는 public/games/<slug>/art/gallery_<이름>.webp. 게임 JSON "gallery"(제목·크기·설명)는 직접 적는다.
+  - 픽셀아트 게임은 scripts/make-gallery.py (정수배 확대·파일 이름 앞머리로 나눔).
+"""
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+
+def main():
+    args = sys.argv[1:]
+
+    def opt(name, default):
+        if name in args:
+            i = args.index(name)
+            v = args[i + 1]
+            del args[i:i + 2]
+            return v
+        return default
+
+    bg = opt("--bg", "#fbf5e8")
+    cell = int(opt("--cell", "120"))
+    cols = int(opt("--cols", "8"))
+    if len(args) < 3:
+        sys.exit(__doc__)
+    slug, folder, *pairs = args
+    root = Path(__file__).resolve().parent.parent
+    out = root / "public" / "games" / slug / "art"
+    out.mkdir(parents=True, exist_ok=True)
+    gap, pad = 10, 16
+    for pair in pairs:
+        name, sub = pair.split("=", 1)
+        files = sorted(p for p in (Path(folder) / sub).glob("*.png"))
+        if not files:
+            print(f"  {name}: 그림 없음 ({sub})")
+            continue
+        n = len(files)
+        c = min(cols, n)
+        rows = -(-n // c)
+        W = pad * 2 + c * cell + (c - 1) * gap
+        H = pad * 2 + rows * cell + (rows - 1) * gap
+        sheet = Image.new("RGB", (W, H), bg)
+        for i, p in enumerate(files):
+            im = Image.open(p).convert("RGBA")
+            k = min(1.0, cell / im.width, cell / im.height)
+            if k < 1:
+                im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+            x = pad + (i % c) * (cell + gap) + (cell - im.width) // 2
+            y = pad + (i // c) * (cell + gap) + (cell - im.height)  # 칸 바닥에 맞춰 놓는다
+            sheet.paste(im, (x, y), im)
+        path = out / f"gallery_{name}.webp"
+        sheet.save(path, quality=88, method=6)
+        print(f"  {path.name}: {W}×{H}, {path.stat().st_size // 1024}KB, 그림 {n}장")
+
+
+if __name__ == "__main__":
+    main()

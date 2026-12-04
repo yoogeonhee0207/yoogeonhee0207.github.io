@@ -65,6 +65,12 @@ scripts/publish-webgl.sh lanternkeeper ../LanternKeeper --pre-method SpriteLibra
 ```
 게임 그림 폴더의 png를 파일 이름 앞머리(`char_`·`enemy_` / `tile_`·`prop_` / `icon_`·`weapon_`·`proj_`·`obj_`·`pickup_` / `fx_` / `ui_`, 보스 `boss_`)로 나눠 `public/games/<slug>/art/gallery_*.webp`를 만들어요. `--own`에 적은 이름(마을)의 타일·소품은 `gallery_village.webp`로 따로 한 장. `boss_`는 `gallery_bosses.webp`에 보스마다 한 줄(자세 그림 포함), `obj_`(소환수)는 아이콘·무기 모음, `ui_`는 `gallery_ui.webp`. 어느 모음에도 안 들어간 그림이 있으면 끝에 이름을 알려 줘요(새 앞머리가 생기면 스크립트에 추가). 게임 JSON의 `gallery`(제목·그림·크기·설명)와 `galleryNote`는 직접 적어요. 모음 그림은 게임 구역의 에셋 페이지(`/games/<slug>/assets/`)에 나오고, `gallery`가 없는 게임은 그 페이지와 메뉴 칸이 생기지 않아요. 게임 그림이 바뀌면 다시 실행하고, 출력에 나온 크기가 달라졌으면 `gallery`의 `width`·`height`도 고쳐요.
 
+**픽셀아트가 아닌 게임의 에셋 모음: `scripts/make-gallery-folders.py`**
+```
+../.venv/bin/python scripts/make-gallery-folders.py inkdrop ../InkDrop/Assets/Resources/Art --bg '#fbf5e8' characters=Chars buildings=Buildings props=Props animals=Animals mountains=Mountains fills=Fills ui=UI
+```
+폴더 하나가 모음 그림 한 장(`gallery_<이름>.webp`)이 돼요. 그림을 칸 안에 비율대로 줄여(키우지는 않음) 줄지어 놓고, 바탕은 `--bg` 색(게임 JSON `theme.vars`의 `gallery-bg`와 같게). 게임 JSON에 `"pixelArt": false`를 두면 에셋·표지·등장 캐릭터 그림을 도트처럼 각지게 키우지 않아요.
+
 **소설: `scripts/import-story.py <게임 slug> <원고 폴더>`**
 ```
 python3 scripts/import-story.py lanternkeeper ../LanternKeeper/docs/story
