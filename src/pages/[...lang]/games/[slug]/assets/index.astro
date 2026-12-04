@@ -1,6 +1,6 @@
 ---
 import Base from '../../../../../layouts/Base.astro';
-import { games, gameIn } from '../../../../../lib/data.js';
+import { games, gameIn, artUrl } from '../../../../../lib/data.js';
 import { langOf, withLang, t } from '../../../../../lib/i18n.js';
 
 // 게임 에셋 페이지: 게임 JSON의 gallery (scripts/make-gallery.py가 만든 종류별 모음 그림).
@@ -10,7 +10,7 @@ export function getStaticPaths() {
 }
 const lang = langOf(Astro.url.pathname);
 const game = gameIn(Astro.props.game, lang);
-const art = (f) => `/games/${game.slug}/art/${f}`;
+const art = (f) => artUrl(game.slug, f);
 ---
 <Base title={t(lang, 'assets.title', game.title)} description={t(lang, 'assets.desc', game.title)} image={game.cover}>
   <p class="kicker mono small">{game.title}</p>

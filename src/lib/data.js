@@ -135,3 +135,16 @@ export const gameStyle = (game) => {
   const th = (game && (game.theme ?? gameBySlug(game.slug)?.theme)) || {};
   return [th.label && `--game:${th.label}`, th.labelDark && `--game-dark:${th.labelDark}`].filter(Boolean).join(';') || undefined;
 };
+
+// 게임 그림 주소 (빌드는 블로그 폴더에서 돌리므로 process.cwd() 기준): 끝에 그림 내용의 짧은 표시(?v=)를 붙여, 그림이 바뀌면 브라우저가 예전 그림을 붙들지 않고 새로 받게 한다
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const artHashes = {};
+export const artUrl = (slug, f) => {
+  const url = `/games/${slug}/art/${f}`;
+  if (!(url in artHashes)) {
+    try { artHashes[url] = createHash('md5').update(readFileSync(`${process.cwd()}/public${url}`)).digest('hex').slice(0, 8); }
+    catch { artHashes[url] = ''; }
+  }
+  return artHashes[url] ? `${url}?v=${artHashes[url]}` : url;
+};
