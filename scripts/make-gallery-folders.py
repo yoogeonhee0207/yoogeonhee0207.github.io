@@ -7,7 +7,7 @@
         --bg '#fbf5e8' characters=Chars buildings=Buildings props=Props animals=Animals mountains=Mountains fills=Fills ui=UI
 
 하는 일
-  - 하위 폴더의 png를 이름순으로, 칸(--cell px) 안에 비율대로 맞춰(키우지는 않음) --cols 개씩 줄지어 놓는다.
+  - 하위 폴더의 png를 이름순으로, 칸(--cell px) 안에 비율대로 맞춰(키우지는 않음) --cols 개씩 줄지어 놓는다. 칸 안에서는 왼쪽·바닥에 붙인다.
   - 바탕은 --bg 색으로 칠한다 (투명 그림의 검정 펜선이 보이게 — 게임 JSON theme.vars의 gallery-bg와 같은 색).
   - 결과는 public/games/<slug>/art/gallery_<이름>.webp. 게임 JSON "gallery"(제목·크기·설명)는 직접 적는다.
   - 픽셀아트 게임은 scripts/make-gallery.py (정수배 확대·파일 이름 앞머리로 나눔).
@@ -94,7 +94,7 @@ def main():
             k = min(1.0, cell / im.width, cell / im.height)
             if k < 1:
                 im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
-            x = pad + cc * (cell + gap) + (cell - im.width) // 2
+            x = pad + cc * (cell + gap)                        # 칸 왼쪽에 붙여 놓는다 (2026-12-05 사용자 결정 — 좌측 정렬)
             y = pad + rr * (cell + gap) + (cell - im.height)  # 칸 바닥에 맞춰 놓는다
             sheet.paste(im, (x, y), im)
         path = out / f"gallery_{name}.webp"
