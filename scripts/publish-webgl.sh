@@ -30,6 +30,8 @@
 #   - Unity 에디터가 그 프로젝트를 열고 있으면 batchmode 빌드가 안 되므로 멈춘다.
 #   - 복사한 index.html의 Build/ 파일 주소 끝에 ?v=<빌드 번호>를 붙인다. 파일 이름이 매번 같아서
 #     브라우저나 아이폰 홈 화면 앱이 예전 파일과 새 파일을 섞어 불러오면 게임이 안 열리기 때문.
+#   - 복사한 index.html에 게임 JSON의 theme.icon·iconTouch로 탭·홈 화면 아이콘을 건다 (scripts/play-icons.sh).
+#     Unity가 만든 페이지에는 아이콘이 없어 홈 화면에 추가하면 블로그 아이콘이 나오기 때문.
 #   - batchmode가 바꿔 놓는 ProjectSettings/UnityConnectSettings.asset은 빌드 뒤 자동으로 되돌린다
 #     (빌드 전에 이미 고쳐져 있었으면 그대로 둔다).
 #   - 파일 하나가 100MB를 넘으면 GitHub에 올라가지 않으므로 복사 전에 멈춘다.
@@ -214,6 +216,7 @@ NV=$(grep -o "Build/[^\"?]*?v=$VTAG\"" "$DEST/index.html" | wc -l | tr -d ' ')
 NB=$(grep -o 'Build/[^"]*"' "$DEST/index.html" | wc -l | tr -d ' ')
 if [ "$NB" -ge 1 ] && [ "$NV" = "$NB" ]; then say "빌드 파일 주소에 ?v=$VTAG 붙임 ($NV곳)"
 else say "⚠️ index.html의 빌드 파일 주소에 ?v=$VTAG 를 붙이지 못했습니다 ($NV/$NB). 업데이트 직후 예전 파일과 섞일 수 있어요."; fi
+"$BLOG/scripts/play-icons.sh" "$SLUG" | sed 's/^\[play-icons\]/[publish-webgl]/'   # 플레이 페이지에도 게임 아이콘 (홈 화면에 추가할 때)
 STATUS=$(sed -n 's/.*"status"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$GAME_JSON" | head -1)
 TITLE=$(sed -n 's/.*"title"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$GAME_JSON" | head -1)
 say "webgl = $WEBGL_URL / status = $STATUS (바꾸지 않음)"

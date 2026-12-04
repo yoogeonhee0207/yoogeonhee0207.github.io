@@ -34,7 +34,7 @@ const themeVars = theme
 const htmlClass = [theme?.dark && 'theme-dark', theme?.light && 'theme-light', font && 'custom-heading', font?.hand && 'hand-heading'].filter(Boolean).join(' ') || undefined;
 // 탭 아이콘: 블로그 전체는 '게임기 + yoo' 그림(public/favicon.png·apple-touch-icon.png), 게임 구역은 theme.icon(탭 64px)·theme.iconTouch(홈 화면 180px)
 // 주소 끝 ?v=: 브라우저(특히 사파리)가 예전 탭 아이콘을 붙들고 있지 않게 — 아이콘 그림을 바꾸면 숫자를 올린다
-const ICON_V = 3;
+const ICON_V = 3;   // 플레이 페이지 아이콘(scripts/play-icons.sh 의 V)과 같게
 const icon = `${theme?.icon ?? '/favicon.png'}?v=${ICON_V}`;
 const nav = [
   { href: L(lang, '/'), label: t(lang, 'nav.home'), exact: true },
