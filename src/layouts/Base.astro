@@ -16,7 +16,10 @@ const zoneRaw = gameBySlug(path.match(/^(?:\/en)?\/games\/([^/]+)\//)?.[1]);
 const zone = zoneRaw ? gameIn(zoneRaw, lang) : null;
 // 게임 구역 테마 (게임 JSON theme): 강조색·잔디 색·늘 어두운 바탕·제목 글꼴·탭 아이콘. 블로그 전체는 global.css 기본값
 const theme = zoneRaw?.theme ?? null;
-const FONTS = { galmuri: { css: 'https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css', family: "'Galmuri11', var(--sans)" } };
+const FONTS = {
+  galmuri: { css: 'https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css', family: "'Galmuri11', var(--sans)" },
+  nanumpen: { css: 'https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap', family: "'Nanum Pen Script', var(--sans)", hand: true },
+};
 const font = theme?.headingFont ? FONTS[theme.headingFont] : null;
 const themeVars = theme
   ? [
@@ -25,9 +28,10 @@ const themeVars = theme
       theme.accentBg && `--accent-bg:${theme.accentBg}`,
       ...(theme.heat ?? []).map((c, i) => `--heat-${i}:${c}`),
       font && `--heading:${font.family}`,
+      ...Object.entries(theme.vars ?? {}).map(([k, v]) => `--${k}:${v}`),
     ].filter(Boolean).join(';')
   : undefined;
-const htmlClass = [theme?.dark && 'theme-dark', font && 'pixel-heading'].filter(Boolean).join(' ') || undefined;
+const htmlClass = [theme?.dark && 'theme-dark', theme?.light && 'theme-light', font && 'custom-heading', font?.hand && 'hand-heading'].filter(Boolean).join(' ') || undefined;
 const icon = theme?.icon ?? '/favicon.svg';
 const nav = [
   { href: L(lang, '/'), label: t(lang, 'nav.home'), exact: true },
