@@ -284,10 +284,10 @@
     {
       "title": "주민 12명",
       "img": "gallery_villagers.webp",
-      "width": 1062,
-      "height": 282,
-      "text": "옷을 함께 그린 주민 12명 — 집 주민과 일터마다 생기는 일꾼 (걷기 4장씩은 게임 안에서)",
-      "alt": "주민 12명의 대기 그림 모음"
+      "width": 1322,
+      "height": 802,
+      "text": "옷을 함께 그린 주민 12명의 대기·걷기 4장 — 집 주민과 일터마다 생기는 일꾼, 한 줄에 둘씩",
+      "alt": "주민 12명의 대기·걷기 그림 모음"
     },
     {
       "title": "건물",
@@ -308,8 +308,8 @@
     {
       "title": "동물",
       "img": "gallery_animals.webp",
-      "width": 1062,
-      "height": 542,
+      "width": 1322,
+      "height": 412,
       "text": "양·소·말·오리 가족·닭·고양이의 대기와 걷기",
       "alt": "동물 여섯 종의 걷기 그림 모음"
     },
@@ -557,8 +557,8 @@
       },
       {
         "title": "12 villagers",
-        "text": "Twelve villagers drawn with their clothes — house residents and the workers each workplace brings (4 walking frames each in game)",
-        "alt": "Twelve villagers"
+        "text": "Idle and 4 walking frames for the twelve villagers drawn with their clothes — house residents and the workers each workplace brings, two per row",
+        "alt": "Twelve villagers idle and walking"
       },
       {
         "title": "Buildings",

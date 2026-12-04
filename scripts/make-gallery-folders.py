@@ -2,7 +2,7 @@
 """픽셀아트가 아닌 게임(InkDrop처럼 펜화·수채 그림)의 에셋 모음 그림 — 폴더 하나 = 모음 그림 한 장.
 
 사용법 (Pillow가 있는 파이썬으로)
-  ../.venv/bin/python scripts/make-gallery-folders.py <slug> <게임 그림 폴더> [--bg #fbf5e8] [--cell 120] [--cols 8] 이름=하위폴더(또는 패턴,패턴) …
+  ../.venv/bin/python scripts/make-gallery-folders.py <slug> <게임 그림 폴더> [--bg #fbf5e8] [--cell 120] [--cols 8] 이름=하위폴더(또는 패턴,패턴)[@한 줄 칸 수] …
   예) ../.venv/bin/python scripts/make-gallery-folders.py inkdrop ../InkDrop/Assets/Resources/Art \\
         --bg '#fbf5e8' characters=Chars buildings=Buildings props=Props animals=Animals mountains=Mountains fills=Fills ui=UI
 
@@ -41,6 +41,11 @@ def main():
     gap, pad = 10, 16
     for pair in pairs:
         name, sub = pair.split("=", 1)
+        # 끝에 @숫자를 붙이면 그 모음만 한 줄에 그만큼 (예: 캐릭터 하나의 대기+걷기 5장이 한 줄에 둘씩 = @10)
+        ncols = cols
+        if "@" in sub:
+            sub, n = sub.rsplit("@", 1)
+            ncols = int(n)
         # 하위폴더 하나, 또는 쉼표로 이은 패턴들 (예: Chars/char_ink*.png,Chars/char_eraser*.png)
         pats = sub.split(",") if ("*" in sub or "," in sub) else [f"{sub}/*.png"]
         files, seen = [], set()
@@ -53,7 +58,7 @@ def main():
             print(f"  {name}: 그림 없음 ({sub})")
             continue
         n = len(files)
-        c = min(cols, n)
+        c = min(ncols, n)
         rows = -(-n // c)
         W = pad * 2 + c * cell + (c - 1) * gap
         H = pad * 2 + rows * cell + (rows - 1) * gap
