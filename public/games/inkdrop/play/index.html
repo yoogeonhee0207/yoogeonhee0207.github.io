@@ -64,12 +64,12 @@
         if (type != "error") setTimeout(function () { box.removeChild(div); }, 5000);
       }
 
-      // 빌드 파일 주소는 "Build/파일?v=2" 글자 그대로 둔다 — 블로그의 올리기 스크립트가 이 모양을 찾아 ?v=빌드번호 를 붙인다.
+      // 빌드 파일 주소는 "Build/파일?v=3" 글자 그대로 둔다 — 블로그의 올리기 스크립트가 이 모양을 찾아 ?v=빌드번호 를 붙인다.
       var config = {
         arguments: [],
-        dataUrl: "Build/WebGL.data.unityweb?v=2",
-        frameworkUrl: "Build/WebGL.framework.js.unityweb?v=2",
-        codeUrl: "Build/WebGL.wasm.unityweb?v=2",
+        dataUrl: "Build/WebGL.data.unityweb?v=3",
+        frameworkUrl: "Build/WebGL.framework.js.unityweb?v=3",
+        codeUrl: "Build/WebGL.wasm.unityweb?v=3",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "yoogeonhee0207",
         productName: "InkDrop",
@@ -78,9 +78,35 @@
         devicePixelRatio: renderScale,
       };
 
+      // 판 저장(IndexedDB, Plugins/WebGL/SaveStore.jslib)을 Unity를 켜기 전에 메모리로 읽어 둔다. 실패하면 ok=false → 게임은 PlayerPrefs.
+      window.__inkDropStore = { ok: false, db: null, data: {} };
+      var storeReady = new Promise(function (resolve) {
+        try {
+          var open = indexedDB.open("inkdrop", 1);
+          open.onupgradeneeded = function () { open.result.createObjectStore("kv"); };
+          open.onerror = function () { resolve(); };
+          open.onblocked = function () { resolve(); };
+          open.onsuccess = function () {
+            var db = open.result;
+            try {
+              var req = db.transaction("kv", "readonly").objectStore("kv").openCursor();
+              req.onsuccess = function () {
+                var cur = req.result;
+                if (cur) { window.__inkDropStore.data[cur.key] = cur.value; cur.continue(); return; }
+                window.__inkDropStore.db = db;
+                window.__inkDropStore.ok = true;
+                resolve();
+              };
+              req.onerror = function () { resolve(); };
+            } catch (e) { resolve(); }
+          };
+        } catch (e) { resolve(); }
+      });
+
       var script = document.createElement("script");
-      script.src = "Build/WebGL.loader.js?v=2";
-      script.onload = function () {
+      script.src = "Build/WebGL.loader.js?v=3";
+      script.onload = function () { storeReady.then(startUnity); };
+      function startUnity() {
         var loading = document.querySelector("#loading");
         var fill = document.querySelector("#loading-fill");
         var ink = document.querySelector("#loading-ink");
@@ -102,7 +128,7 @@
         }).catch(function (message) {
           showBanner(String(message), "error");
         });
-      };
+      }
       document.body.appendChild(script);
     </script>
   </body>
