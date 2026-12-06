@@ -12,7 +12,7 @@
   "theme": {"label": "#9a5a00", "labelDark": "#f0b85c", "dark": true, "accent": "#e8a33d", "accentInk": "#f0b85c", "accentBg": "#3a2a10", "heat": ["#1f232a", "#4a3410", "#7a5410", "#c8862a", "#f0b85c"], "headingFont": "galmuri", "icon": "/games/lanternkeeper/art/favicon.png", "iconTouch": "/games/lanternkeeper/art/apple-touch-icon.png"},
   "coverAlt": "등불지기 타이틀 그림: '등불지기' 현판이 걸린 어두운 지하 회랑에서 등불을 든 주인공이 뒷모습으로 서 있는 장면",
   "webgl": "/games/lanternkeeper/play/index.html",
-  "build": { "number": 37, "version": "0.155.0", "date": "2026-12-01", "rev": "c5e9fd4" },
+  "build": { "number": 38, "version": "0.156.0", "date": "2026-12-06", "rev": "1fa5745" },
   "itch": "",
   "repo": "yoogeonhee0207/LanternKeeper",
   "world": {
