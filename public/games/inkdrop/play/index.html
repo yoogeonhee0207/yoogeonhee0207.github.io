@@ -64,12 +64,12 @@
         if (type != "error") setTimeout(function () { box.removeChild(div); }, 5000);
       }
 
-      // 빌드 파일 주소는 "Build/파일?v=4" 글자 그대로 둔다 — 블로그의 올리기 스크립트가 이 모양을 찾아 ?v=빌드번호 를 붙인다.
+      // 빌드 파일 주소는 "Build/파일?v=5" 글자 그대로 둔다 — 블로그의 올리기 스크립트가 이 모양을 찾아 ?v=빌드번호 를 붙인다.
       var config = {
         arguments: [],
-        dataUrl: "Build/WebGL.data.unityweb?v=4",
-        frameworkUrl: "Build/WebGL.framework.js.unityweb?v=4",
-        codeUrl: "Build/WebGL.wasm.unityweb?v=4",
+        dataUrl: "Build/WebGL.data.unityweb?v=5",
+        frameworkUrl: "Build/WebGL.framework.js.unityweb?v=5",
+        codeUrl: "Build/WebGL.wasm.unityweb?v=5",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "yoogeonhee0207",
         productName: "InkDrop",
@@ -104,7 +104,7 @@
       });
 
       var script = document.createElement("script");
-      script.src = "Build/WebGL.loader.js?v=4";
+      script.src = "Build/WebGL.loader.js?v=5";
       script.onload = function () { storeReady.then(startUnity); };
       function startUnity() {
         var loading = document.querySelector("#loading");
