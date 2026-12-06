@@ -84,7 +84,7 @@
     },
     {
       "label": "언어",
-      "value": "한국어"
+      "value": "한국어 · 영어"
     }
   ],
   "milestones": {
@@ -389,7 +389,7 @@
       },
       {
         "label": "Language",
-        "value": "Korean"
+        "value": "Korean · English"
       }
     ],
     "milestones": {
