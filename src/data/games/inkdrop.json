@@ -11,8 +11,8 @@
     "펜화·수채",
     "AI 활용 제작"
   ],
-  "summary": "빈 양피지에 스케치하면 잉크 한 방울이 달려가 선을 긋고, 그 위에 마을을 꾸미는 게임. 그릴수록 새 색과 건물이 열리고 지도가 넓어져요.",
-  "description": "InkDrop은 빈 양피지 위에 나만의 지도와 마을을 그리는 탑다운 꾸미기 게임이에요. 연필로 스케치하면 잉크 한 방울이 그 선을 따라 달려가 잉크 선으로 그려 주고, 닫힌 모양 안은 붓으로 칠해요. 건물과 소품은 도장으로 찍어 마을을 꾸미고, 그린 것은 언제든 고치거나 지울 수 있어요. 지도에 남은 잉크 선이 길어질수록 새 색·건물·소품이 열리고 양피지를 이어 붙여 지도가 넓어져요. 정해진 끝 없이, 위협도 없이 천천히 그리는 게임이에요.",
+  "summary": "빈 양피지에 스케치하면 잉크 한 방울이 달려가 선을 긋고, 그 위에 마을을 꾸미는 게임. 이야기를 따라 도구를 하나씩 배우고, 끝맺으면 모든 색과 건물이 열려 양피지를 이어 붙이며 지도를 넓혀요.",
+  "description": "InkDrop은 빈 양피지 위에 나만의 지도와 마을을 그리는 탑다운 꾸미기 게임이에요. 연필로 스케치하면 잉크 한 방울이 그 선을 따라 달려가 잉크 선으로 그려 주고, 닫힌 모양 안은 붓으로 칠해요. 건물과 소품은 도장으로 찍어 마을을 꾸미고, 그린 것은 언제든 고치거나 지울 수 있어요. 처음에는 이야기를 따라 도구를 하나씩 배우고, 이야기를 끝맺으면 모든 색·건물·소품이 열려요. 양피지는 50장까지 이어 붙여 지도를 넓혀요. 정해진 끝 없이, 위협도 없이 천천히 그리는 게임이에요.",
   "cover": "/games/inkdrop/art/cover.webp",
   "theme": {
     "label": "#9a3b25",
@@ -212,7 +212,7 @@
       "state": "open",
       "color": "amber",
       "text": "양피지에 선을 스케치해요. 스케치를 마치면 잉크가 달려가 그 선을 따라 지나가며 검은 잉크 선으로 그려요. 스케치가 여러 곳이면 잉크 아이콘을 눌러 어디부터 그릴지 정해요.",
-      "detail": "잉크는 제한 없이 써요 · 지도에 남은 잉크 선이 길어질수록 새 색·건물·소품이 열려요"
+      "detail": "잉크는 제한 없이 써요 · 이야기를 끝맺으면 모든 색·건물·소품이 열려요"
     },
     {
       "title": "붓과 팔레트",
@@ -347,8 +347,8 @@
       "Pen & watercolor",
       "Made with AI"
     ],
-    "summary": "Sketch on blank parchment and a single drop of ink runs over to ink your lines, then decorate a village on top. The more you draw, the more colors and buildings unlock and the wider the map grows.",
-    "description": "InkDrop is a top-down decorating game where you draw your own map and village on blank parchment. Sketch with a pencil and a drop of ink runs along your sketch, turning it into ink lines; fill closed shapes with a brush. Stamp buildings and props to decorate your village, and fix or erase anything at any time. As the ink lines left on the map grow longer, new colors, buildings and props unlock, and you can attach more parchment to widen the map. No set ending and no threats — just slow, calm drawing.",
+    "summary": "Sketch on blank parchment and a single drop of ink runs over to ink your lines, then decorate a village on top. Learn the tools one by one through the story; once it ends, every color and building opens up and you can attach parchment to widen the map.",
+    "description": "InkDrop is a top-down decorating game where you draw your own map and village on blank parchment. Sketch with a pencil and a drop of ink runs along your sketch, turning it into ink lines; fill closed shapes with a brush. Stamp buildings and props to decorate your village, and fix or erase anything at any time. At first you learn the tools one by one through the story; once the story ends, every color, building and prop opens up. Attach up to 50 sheets of parchment to widen the map. No set ending and no threats — just slow, calm drawing.",
     "coverAlt": "InkDrop title art: a half-finished map on parchment over a wooden desk — a river and stone bridge, a house, windmill, well and market stall along a road with two villagers, a black ink drop running along a pencil sketch and inking it, followed by a pink eraser, with an ink bottle, pencil and brush at the desk edges",
     "world": {
       "title": "World",
@@ -495,7 +495,7 @@
         "kind": "Sketch",
         "badge": "Playable",
         "text": "Sketch lines on the parchment. When you finish, Ink runs over and follows the sketch, turning it into a black ink line. With several sketches, tap the Ink icon to choose which to draw first.",
-        "detail": "Ink is unlimited · the longer the ink lines on your map, the more colors, buildings and props open up"
+        "detail": "Ink is unlimited · once the story ends, every color, building and prop opens up"
       },
       {
         "title": "Brush & Palette",
